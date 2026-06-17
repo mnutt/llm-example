@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chat</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="chat-pane">
+        <header class="top-bar">
+          <div>
+            <h1>Chat</h1>
+            <p id="connection-state">Not connected</p>
+          </div>
+          <div class="top-actions">
+            <button id="connect-button" type="button">Connect API</button>
+            <button id="disconnect-button" type="button">Disconnect</button>
+          </div>
+        </header>
+
+        <div id="messages" class="messages" aria-live="polite"></div>
+
+        <form id="chat-form" class="composer">
+          <textarea name="message" rows="3" placeholder="Message the assistant"></textarea>
+          <button type="submit">Send</button>
+        </form>
+      </section>
+
+      <aside class="settings-pane">
+        <form id="settings-form">
+          <h2>Settings</h2>
+          <label>
+            Model
+            <input name="model" type="text" autocomplete="off" />
+          </label>
+          <label>
+            System prompt
+            <textarea name="systemPrompt" rows="5"></textarea>
+          </label>
+          <button type="submit">Save</button>
+        </form>
+        <div id="status" class="status" hidden></div>
+      </aside>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
